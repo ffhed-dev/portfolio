@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Femke Heddema · Health analytics and digital health products</title>
+<meta name="description" content="Portfolio of Femke Heddema: health analytics, health insights and digital health products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{
+  --paper:#F6F3EC; --card:#FFFFFF; --ink:#0A1F44; --ink2:#41506B; --line:#E2DDD2;
+  --blue:#1463FF; --pink:#D31459; --grey:#C9CED8; --teal:#0FB5A2; --coral:#FF6A4D;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:17px;line-height:1.55}
+a{color:inherit}
+em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.mono{font-family:"DM Mono",ui-monospace,monospace;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:rgba(246,243,236,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.nav b{font-weight:600}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav a{text-decoration:none;font-size:.95rem;color:var(--ink2)}
+.nav a:hover{color:var(--ink)}
+@media (max-width:720px){.nav ul{display:none}}
+
+/* hero */
+.hero{padding:72px 0 40px}
+.hero .wrap.top{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,6vw,5rem);line-height:1;letter-spacing:-.02em;font-weight:600;margin:.4em 0 .35em}
+.hero h1 em{color:var(--blue)}
+.hero p.lead{font-size:1.2rem;color:var(--ink2);max-width:34em;margin:0 0 24px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:.9rem}
+.hero-fig{background:var(--card);border-radius:var(--r);border:1px solid var(--line);padding:14px;box-shadow:0 30px 60px -40px rgba(10,31,68,.45)}
+.hero-fig svg{width:100%;height:auto;display:block}
+.hero-fig figcaption{display:flex;justify-content:space-between;color:var(--ink2);padding:8px 4px 0}
+@media (max-width:900px){.hero .wrap.top{grid-template-columns:1fr}}
+
+/* index strip */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.strip a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:transform .2s,border-color .2s}
+.strip a:hover{transform:translateY(-3px);border-color:var(--ink)}
+.strip b{display:block;font-size:1.05rem;font-weight:600;margin-top:4px}
+.strip span.k{color:var(--blue)}
+@media (max-width:760px){.strip{grid-template-columns:1fr}}
+
+/* sections */
+section{padding:84px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1.05;letter-spacing:-.015em;font-weight:600;margin:0}
+.sec-head p{max-width:30em;color:var(--ink2);margin:0}
+
+/* case */
+.case{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:start;padding:44px 0;border-top:1px solid var(--line)}
+.case.flip{grid-template-columns:1.25fr 1fr}
+.case.flip .txt{order:2}
+.case h3{font-size:1.75rem;line-height:1.15;font-weight:600;letter-spacing:-.01em;margin:.35em 0 .3em}
+.meta{color:var(--ink2);margin:0 0 18px}
+.stages{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
+.stages li{border-left:3px solid var(--c);padding:2px 0 2px 14px}
+.stages li .mono{color:var(--ink2);display:block;margin-bottom:2px}
+.stages p{margin:0}
+.btn{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--ink);border-radius:999px;padding:9px 18px;text-decoration:none;font-size:.95rem;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--ink);color:#fff}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 14px}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{color:var(--ink2);font-size:.88rem;margin-top:10px}
+.fig-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--paper)}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;color:var(--ink2);margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend i.sq{border-radius:2px}
+.synth{display:inline-block;background:#FFF1D6;color:#7A4B00;border-radius:6px;padding:2px 8px;font-size:.78rem}
+@media (max-width:900px){.case,.case.flip{grid-template-columns:1fr}.case.flip .txt{order:0}}
+
+/* dots */
+#cq circle{transition:transform 1s cubic-bezier(.6,.05,.25,1);}
+#cq .lab{transition:opacity .5s}
+#cq text{font-family:"DM Mono",monospace;font-size:11px;fill:#41506B;letter-spacing:.04em}
+#cq text.big{font-family:"Bricolage Grotesque",sans-serif;font-size:14px;fill:#0A1F44;letter-spacing:0;font-weight:600}
+
+/* journeys */
+#jr text{font-family:"DM Mono",monospace;font-size:10.5px;fill:#41506B}
+#jr text.h{font-family:"Bricolage Grotesque",sans-serif;font-size:12px;fill:#0A1F44;font-weight:600}
+#jr .row{transition:transform .9s cubic-bezier(.6,.05,.25,1)}
+
+/* phones */
+#aqiba.case{grid-template-columns:.8fr 1.6fr}
+@media (max-width:1120px){#aqiba.case{grid-template-columns:1fr}}
+.phones{display:flex;gap:12px;justify-content:center;align-items:flex-start;flex-wrap:nowrap}
+@media (max-width:620px){.phones{flex-wrap:wrap}}
+.phone{flex:1 1 0;min-width:170px;max-width:200px;border-radius:30px;background:#0A1F44;padding:8px;box-shadow:0 24px 50px -30px rgba(10,31,68,.6)}
+.phone:nth-child(2){margin-top:28px}
+.scr{background:#fff;border-radius:23px;height:424px;overflow:hidden;padding:13px 11px;font-size:10.5px;line-height:1.35;position:relative}
+.scr .st{display:flex;justify-content:space-between;font-size:9px;color:#41506B;margin-bottom:8px}
+.scr h4{font-size:15px;margin:0 0 8px;font-weight:600}
+.scr .sub{color:#41506B;font-size:10px;margin:0 0 10px}
+.pc{border:1px solid #ECE8DF;border-radius:12px;padding:9px 10px;margin-bottom:8px;background:#FBFAF7}
+.pc .row{display:flex;justify-content:space-between;align-items:center}
+.pc b{font-size:16px;font-weight:600}
+.pill{font-size:9px;border-radius:999px;padding:2px 7px;background:#E4F7F3;color:#08756A}
+.pill.w{background:#FFF1D6;color:#7A4B00}
+.k{color:#41506B;font-size:9.5px}
+.tir{display:flex;gap:3px;align-items:flex-end;height:120px;margin:8px 0 6px}
+.tir div{flex:1;display:flex;flex-direction:column-reverse;border-radius:3px;overflow:hidden}
+.tir span{display:block}
+.who{display:flex;justify-content:space-between;align-items:center;border:1px solid #ECE8DF;border-radius:12px;padding:10px;margin-bottom:8px}
+.who small{display:block;color:#41506B;font-size:9.5px}
+.sw{width:34px;height:20px;border-radius:999px;background:#C9CED8;border:0;position:relative;cursor:pointer;flex:none;transition:background .25s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .25s}
+.sw[aria-checked="true"]{background:var(--blue)}
+.sw[aria-checked="true"]::after{transform:translateX(14px)}
+.vault{margin-top:10px;border-radius:12px;background:var(--ink);color:#fff;padding:10px;font-size:10px}
+.vault b{font-size:12px}
+.ph-cap{text-align:center;color:var(--ink2);font-size:.82rem;margin-top:8px}
+
+/* process */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;counter-reset:s}
+.flow div{background:var(--paper);border-radius:12px;padding:12px 10px;position:relative;min-height:120px}
+.flow div b{display:block;font-weight:600;margin:4px 0 4px;font-size:.98rem}
+.flow div span{font-size:.84rem;color:var(--ink2)}
+.flow div.gate{background:#E8F0FF}
+.flow div::before{counter-increment:s;content:"0" counter(s);font-family:"DM Mono",monospace;font-size:.72rem;color:var(--blue)}
+@media (max-width:640px){.flow{grid-template-columns:1fr 1fr}}
+
+/* chat */
+.chat{display:grid;gap:8px}
+.bub{max-width:82%;border-radius:14px;padding:9px 12px;font-size:.9rem}
+.bub.q{background:var(--paper);justify-self:start}
+.bub.a{background:#E8F0FF;justify-self:end}
+.check{justify-self:end;font-family:"DM Mono",monospace;font-size:.72rem;color:#08756A;background:#E4F7F3;border-radius:999px;padding:4px 10px}
+
+/* pubs */
+.pubs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pub{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;transition:transform .2s,border-color .2s}
+.pub:hover{transform:translateY(-3px);border-color:var(--ink)}
+.pub b{display:block;font-size:1.1rem;line-height:1.25;margin:6px 0 8px;font-weight:600}
+.pub span{color:var(--ink2);font-size:.9rem}
+@media (max-width:760px){.pubs{grid-template-columns:1fr}}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.how article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;border-top:4px solid var(--c)}
+.how h3{margin:.3em 0 .4em;font-size:1.3rem;font-weight:600}
+.how p{margin:0;color:var(--ink2)}
+@media (max-width:760px){.how{grid-template-columns:1fr}}
+
+/* about */
+.about{display:grid;grid-template-columns:260px 1fr;gap:44px;align-items:start}
+.about img{width:100%;border-radius:var(--r);display:block;filter:saturate(.95)}
+.facts{display:flex;gap:30px;flex-wrap:wrap;margin:22px 0 26px}
+.facts b{display:block;font-size:2rem;font-weight:600;line-height:1}
+.facts span{color:var(--ink2);font-size:.9rem}
+@media (max-width:760px){.about{grid-template-columns:1fr}.about img{max-width:220px}}
+
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--ink2)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  #cq circle,#jr .row{transition:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <b>Femke Heddema</b>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#how">How I work</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="wrap top">
+    <div>
+      <p class="mono">Portfolio · Amsterdam</p>
+      <h1>Health data, made <em>useful</em></h1>
+      <p class="lead">I lead analytics and product work in digital health. I turn claims, clinical and patient-reported data into insights that patients, clinicians and payers can act on. Then I build the products that put those insights in front of them.</p>
+      <div class="tags"><span class="tag">Health analytics</span><span class="tag">Health insights</span><span class="tag">Digital health products</span></div>
+    </div>
+    <figure class="hero-fig" aria-hidden="true">
+      <svg id="hero" viewBox="0 0 520 360"></svg>
+      <figcaption class="mono"><span>One dot is one person</span><span>Synthetic data</span></figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <div class="strip">
+      <a href="#cost-quality"><span class="mono k">Analytics</span><b>Cost and quality of diabetes care</b><span>From insurance claims to a view per clinic</span></a>
+      <a href="#journeys"><span class="mono k">Insights</span><b>Every pregnancy journey as a row</b><span>Care that was missed, and care that was not recorded</span></a>
+      <a href="#aqiba"><span class="mono k">Product</span><b>aQiba, a patient app on a data vault</b><span>The patient keeps the data and decides who may use it</span></a>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Selected <em>work</em></h2>
+      <p>Each case in three steps: what data there was, what sense we made of it, and what it became. All charts and app screens on this page use synthetic data, so they can be shared.</p>
+    </div>
+
+    <!-- 1 cost and quality -->
+    <article class="case" id="cost-quality">
+      <div class="txt rv">
+        <span class="mono">01 · Analytics</span>
+        <h3>Cost and quality of diabetes care, from claims data</h3>
+        <p class="meta">Claims analysis with a health insurer and its clinics · Kenya · 2026</p>
+        <ol class="stages">
+          <li style="--c:var(--coral)"><span class="mono">The data</span><p>One year of insurance claims for members with diabetes: consultations, lab tests, medicines and hospital stays.</p></li>
+          <li style="--c:var(--blue)"><span class="mono">The sense we made</span><p>Each member answers two questions. Is basic diabetes care visible in the claims? Is the cost lower or higher? Then the same members are grouped by the clinic they visit most.</p></li>
+          <li style="--c:var(--teal)"><span class="mono">What it became</span><p>A dashboard and a workshop with the insurer and its clinics. Together we looked at where members miss recommended care and where costs could be prevented.</p></li>
+        </ol>
+      </div>
+      <figure class="fig rv">
+        <div class="fig-top">
+          <span class="mono">Members with diabetes</span>
+          <div class="seg" role="group" aria-label="Group the members">
+            <button type="button" data-view="q" aria-pressed="true">By care and cost</button>
+            <button type="button" data-view="c" aria-pressed="false">By main clinic</button>
+          </div>
+        </div>
+        <svg id="cq" viewBox="0 0 640 430" role="img" aria-label="Dot chart. One dot per member. Members are grouped by whether basic care is visible and whether cost is lower or higher, or by their main clinic."></svg>
+        <div class="legend">
+          <span><i style="background:var(--blue)"></i>Basic care visible</span>
+          <span><i style="background:var(--pink)"></i>Basic care not visible</span>
+          <span><i style="background:#9DBBFF"></i>Pale: lower cost</span>
+          <span>Dot size: spend per member</span>
+        </div>
+        <figcaption><span class="synth">Synthetic data</span> The method of the real analysis, redrawn. No figures from the insurer are shown.</figcaption>
+      </figure>
+    </article>
+
+    <!-- 2 journeys -->
+    <article class="case flip" id="journeys">
+      <div class="txt rv">
+        <span class="mono">02 · Insights</span>
+        <h3>Every pregnancy journey as a row</h3>
+        <p class="meta">Value-based pregnancy care programme · Tanzania · 2026</p>
+        <ol class="stages">
+          <li style="--c:var(--coral)"><span class="mono">The data</span><p>Routine programme records for each pregnancy: week of enrolment, antenatal visits, tests, place of birth and postnatal visits.</p></li>
+          <li style="--c:var(--blue)"><span class="mono">The sense we made</span><p>One row per journey and one square per care step, placed in the week the step is due. Blue is met. Pink is recorded but below target. Grey is nothing on record.</p></li>
+          <li style="--c:var(--teal)"><span class="mono">What it became</span><p>A visual for a paper on paying for pregnancy care by results. It shows when women enrol, which steps they can still reach, and where care was missed or only not recorded.</p></li>
+        </ol>
+      </div>
+      <figure class="fig rv">
+        <div class="fig-top">
+          <span class="mono">Pregnancy journeys</span>
+          <div class="seg" role="group" aria-label="Order the rows">
+            <button type="button" data-sort="week" aria-pressed="true">By enrolment week</button>
+            <button type="button" data-sort="met" aria-pressed="false">By steps met</button>
+          </div>
+        </div>
+        <svg id="jr" viewBox="0 0 640 560" role="img" aria-label="Grid. One row per pregnancy journey, six care steps per row, coloured met, below target or no record."></svg>
+        <div class="legend">
+          <span><i class="sq" style="background:var(--blue)"></i>Met</span>
+          <span><i class="sq" style="background:var(--pink)"></i>Recorded, below target</span>
+          <span><i class="sq" style="background:var(--grey)"></i>Nothing on record</span>
+          <span>Line: weeks in the programme</span>
+          <span>Bars at the top: share met</span>
+        </div>
+        <figcaption><span class="synth">Synthetic data</span> The design of the real visual, redrawn. No programme figures are shown.</figcaption>
+      </figure>
+    </article>
+
+    <!-- 3 aQiba -->
+    <article class="case" id="aqiba">
+      <div class="txt rv">
+        <span class="mono">03 · Product</span>
+        <h3>aQiba, a patient app on a personal data vault</h3>
+        <p class="meta">First product of Africa's first health data cooperative · Nairobi · 2023 to now · Product &amp; Development Lead</p>
+        <ol class="stages">
+          <li style="--c:var(--coral)"><span class="mono">The data</span><p>Insurance claims, glucose sensor data, lab results and prescriptions. Each sat with a different party. The patient had no record of her own.</p></li>
+          <li style="--c:var(--blue)"><span class="mono">The sense we made</span><p>One record per patient in a personal, encrypted vault. The patient decides through consent who may use it and for what.</p></li>
+          <li style="--c:var(--teal)"><span class="mono">What it became</span><p>The aQiba app for people with type 2 diabetes. I wrote the specifications the development partner built from. Test users start in January 2027.</p></li>
+        </ol>
+        <a class="btn" href="data-cooperative.html">Read the full case <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="fig rv">
+        <div class="phones">
+          <div class="phone"><div class="scr">
+            <div class="st"><span>9:41</span><span>aQiba</span></div>
+            <h4>Hello, Amina</h4>
+            <p class="sub">Your health data in one place</p>
+            <div class="pc"><div class="row"><span class="k">Glucose · this morning</span><span class="pill">In range</span></div><b>6.4</b> <span class="k">mmol/L</span></div>
+            <div class="pc"><div class="row"><span class="k">Blood pressure · Monday</span><span class="pill w">Slightly high</span></div><b>138/86</b> <span class="k">mmHg</span></div>
+            <div class="pc"><div class="row"><span class="k">HbA1c · lab result</span><span class="k">3 Nov</span></div><b>7.1</b> <span class="k">%</span></div>
+            <div class="pc"><div class="row"><span class="k">Prescription</span><span class="k">90 days</span></div><span>Metformin 500 mg</span></div>
+            <div class="pc"><div class="row"><span class="k">Insurance claim</span><span class="pill">Paid</span></div><span>Clinic visit · 12 Nov</span></div>
+          </div></div>
+          <div class="phone"><div class="scr">
+            <div class="st"><span>9:41</span><span>aQiba</span></div>
+            <h4>Glucose</h4>
+            <p class="sub">Last 14 days · from your glucose sensor</p>
+            <div class="row" style="display:flex;justify-content:space-between"><span><b style="font-size:18px">71%</b><br><span class="k">time in range</span></span><span><b style="font-size:18px">7.2</b><br><span class="k">average mmol/L</span></span></div>
+            <div class="tir" id="tir" aria-hidden="true"></div>
+            <div class="k" style="display:flex;gap:10px"><span><i style="display:inline-block;width:8px;height:8px;background:#FF6A4D;border-radius:2px"></i> High</span><span><i style="display:inline-block;width:8px;height:8px;background:#0FB5A2;border-radius:2px"></i> In range</span><span><i style="display:inline-block;width:8px;height:8px;background:#9DBBFF;border-radius:2px"></i> Low</span></div>
+            <div class="pc" style="margin-top:10px"><span class="k">Gaps in sensor data are shown, not filled in.</span></div>
+          </div></div>
+          <div class="phone"><div class="scr">
+            <div class="st"><span>9:41</span><span>aQiba</span></div>
+            <h4>Who may use my data</h4>
+            <p class="sub">You can change this at any time</p>
+            <div class="who"><span>My clinician<small>For my care · 30 days</small></span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="My clinician"></button></div>
+            <div class="who"><span>My insurer<small>Claims I already have</small></span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="My insurer"></button></div>
+            <div class="who"><span>Diabetes research<small>One approved study · counts only</small></span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="Diabetes research"></button></div>
+            <div class="vault"><b>Personal vault</b><br><span id="vaultTxt">2 of 3 may use your data. Each use is logged.</span></div>
+          </div></div>
+        </div>
+        <p class="ph-cap">Try the switches on the third screen.</p>
+        <figcaption><span class="synth">Synthetic data</span> Screens redrawn from the app prototype. Names and values are made up.</figcaption>
+      </figure>
+    </article>
+
+    <!-- 4 analytics team -->
+    <article class="case flip" id="team">
+      <div class="txt rv">
+        <span class="mono">04 · Analytics</span>
+        <h3>Leading the analytics team</h3>
+        <p class="meta">PharmAccess Foundation · 2023 to now · Data, AI and analytics</p>
+        <ol class="stages">
+          <li style="--c:var(--coral)"><span class="mono">The data</span><p>Claims, clinical records, enrolment and survey data, and patient-reported outcomes from the maternal and diabetes programmes.</p></li>
+          <li style="--c:var(--blue)"><span class="mono">The sense we made</span><p>Programme KPIs and definitions, agreed with programme leads, insurers and care providers.</p></li>
+          <li style="--c:var(--teal)"><span class="mono">What it became</span><p>Monitoring dashboards on Snowflake and a written way of working. It says who asks the question, who builds the analysis and how the result is checked before anyone uses it.</p></li>
+        </ol>
+      </div>
+      <figure class="fig rv">
+        <span class="mono" style="display:block;margin-bottom:12px">From question to decision</span>
+        <div class="flow">
+          <div><b>Question</b><span>A programme lead, insurer or clinic names the decision.</span></div>
+          <div><b>Definition</b><span>We agree what each number means.</span></div>
+          <div><b>Analysis</b><span>SQL and Python on the data warehouse.</span></div>
+          <div class="gate"><b>Check</b><span>A second analyst and a benchmark test the result.</span></div>
+          <div><b>Decision</b><span>The result is shared in words the team can act on.</span></div>
+        </div>
+        <figcaption>Blue step: no result leaves the team before this check.</figcaption>
+      </figure>
+    </article>
+
+    <!-- 5 AI service -->
+    <article class="case" id="ai">
+      <div class="txt rv">
+        <span class="mono">05 · Product</span>
+        <h3>An AI messaging service for pregnant women</h3>
+        <p class="meta">PharmAccess Foundation · with the University of Nairobi · Product lead</p>
+        <ol class="stages">
+          <li style="--c:var(--coral)"><span class="mono">The data</span><p>Questions that pregnant women send by text message, and the clinical guidance the answers must follow.</p></li>
+          <li style="--c:var(--blue)"><span class="mono">The sense we made</span><p>A clinical safety-evaluation framework, designed with the University of Nairobi, to test whether the answers are clinically safe.</p></li>
+          <li style="--c:var(--teal)"><span class="mono">What it became</span><p>An LLM-powered messaging service. I wrote the specifications and worked with the engineers daily.</p></li>
+        </ol>
+      </div>
+      <figure class="fig rv">
+        <div class="chat" aria-hidden="true">
+          <div class="bub q">I have a headache since yesterday. Is that normal at 34 weeks?</div>
+          <div class="bub a">A headache can be common in pregnancy. At 34 weeks a strong headache can also be a warning sign. Please visit your clinic today to have your blood pressure checked.</div>
+          <div class="check">✓ Checked against the safety framework</div>
+        </div>
+        <figcaption><span class="synth">Example</span> A made-up message that shows the kind of answer the evaluation tests for.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section id="how" style="background:#EFEBE1">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>How I <em>work</em></h2>
+      <p>Three steps. Most of my projects use all three.</p>
+    </div>
+    <div class="how">
+      <article class="rv" style="--c:var(--coral)"><span class="mono">01</span><h3>Make sense of health data</h3><p>I start from the decision someone has to make. Then I work out what the data can tell, what it cannot, and which question to answer first.</p></article>
+      <article class="rv" style="--c:var(--blue)"><span class="mono">02</span><h3>Combine health metrics</h3><p>One number rarely means much alone. Claims, sensor, clinical and self-reported data become useful once they are linked into measures that patients and clinicians both trust.</p></article>
+      <article class="rv" style="--c:var(--teal)"><span class="mono">03</span><h3>Build products on top</h3><p>I turn those measures into product features. I write specifications engineers can build from and I test them with users.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Peer-reviewed <em>research</em></h2>
+      <p>Next to my work I am a PhD candidate at the Athena Institute, Vrije Universiteit Amsterdam.</p>
+    </div>
+    <div class="pubs">
+      <a class="pub rv" href="https://doi.org/10.1038/s41597-026-08210-2" target="_blank" rel="noopener"><span class="mono">Scientific Data · 2026</span><b>FAIR with FHIR</b><span>A workflow to make health data that follows the FHIR standard findable and reusable after the fact.</span></a>
+      <a class="pub rv" href="https://doi.org/10.1177/23743735251415087" target="_blank" rel="noopener"><span class="mono">Journal of Patient Experience · 2026</span><b>Scaling phone-based PROM collection</b><span>What we learned from collecting patient-reported outcomes by phone in a pregnancy care programme.</span></a>
+      <a class="pub rv" href="https://doi.org/10.2196/66616" target="_blank" rel="noopener"><span class="mono">JMIR · 2025</span><b>Data interoperability in context</b><span>Why open-source implementations matter when you choose open standards.</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background:#EFEBE1">
+  <div class="wrap about">
+    <img class="rv" src="portrait.jpg" alt="Portrait of Femke Heddema">
+    <div class="rv">
+      <h2 style="font-size:clamp(2rem,4vw,3rem);margin:0 0 .4em;font-weight:600">About <em>me</em></h2>
+      <p>I'm Femke Heddema. I am Product &amp; Development Lead at PharmAccess Foundation, where I lead the analytics team and the product work for the health data cooperative. I build digital health products from the first idea to use in the clinic.</p>
+      <p>I trained in biomedical science at Leiden University and in health care management at Erasmus University Rotterdam. I am based in Amsterdam.</p>
+      <div class="facts">
+        <div><b>60k+</b><span>women reached through MomCare</span></div>
+        <div><b>3</b><span>peer-reviewed papers</span></div>
+        <div><b>5</b><span>country offices worked with</span></div>
+      </div>
+      <a class="btn" href="https://www.linkedin.com/in/fheddema" target="_blank" rel="noopener">Contact me on LinkedIn <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap mono"><span>© 2026 Femke Heddema · Amsterdam</span><span>All charts and app screens use synthetic data</span></div>
+</footer>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var still=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+  var BLUE='#1463FF',PINK='#D31459',PBLUE='#9DBBFF',PPINK='#F0A3C2',GREY='#C9CED8';
+
+  /* ---------- synthetic members ---------- */
+  var r=rng(7), members=[], clinics=['A','B','C','D','E','F','G','H'], csize=[46,38,34,30,26,22,18,26];
+  clinics.forEach(function(c,ci){
+    var pCare=[.66,.44,.58,.52,.61,.47,.55,.3][ci];
+    for(var i=0;i<csize[ci];i++){
+      var care=r()<pCare, high=r()<(care?.32:.5);
+      var spend=Math.exp((high?1.1:0)+r()*.9);
+      members.push({care:care,high:high,spend:spend,clinic:ci});
+    }
+  });
+  var maxS=Math.max.apply(null,members.map(function(m){return m.spend}));
+  members.forEach(function(m){m.rad=2.6+5.4*Math.sqrt(m.spend/maxS)});
+  function fill(m){return m.care?(m.high?BLUE:PBLUE):(m.high?PINK:PPINK)}
+
+  function sunflower(list,cx,cy,step){
+    list.sort(function(a,b){return b.rad-a.rad});
+    list.forEach(function(m,i){var a=i*2.39996,d=step*Math.sqrt(i+.5);m.x=cx+d*Math.cos(a);m.y=cy+d*Math.sin(a)});
+  }
+
+  /* hero: dots drifting between two arrangements */
+  var hero=document.getElementById('hero');
+  if(hero){
+    var hs=members.map(function(m){return {m:m}});
+    var dots=hs.map(function(h){var c=el('circle',{r:h.m.rad*1.05,fill:fill(h.m),cx:0,cy:0},hero);c.style.transition='transform 1.6s cubic-bezier(.6,.05,.25,1)';return c});
+    function heroA(){var all=members.slice();sunflower(all,260,175,10.2);dots.forEach(function(c,i){c.style.transform='translate('+members[i].x+'px,'+members[i].y+'px)'})}
+    function heroB(){var g=[[],[],[],[]];members.forEach(function(m){g[(m.care?0:2)+(m.high?1:0)].push(m)});
+      var pos=[[130,105],[390,105],[130,265],[390,265]];g.forEach(function(l,i){sunflower(l,pos[i][0],pos[i][1],8.6)});
+      dots.forEach(function(c,i){c.style.transform='translate('+members[i].x+'px,'+members[i].y+'px)'})}
+    heroA(); var hb=false;
+    if(!still) setInterval(function(){hb=!hb;hb?heroB():heroA()},3600);
+  }
+
+  /* ---------- cost and quality chart ---------- */
+  var cq=document.getElementById('cq');
+  if(cq){
+    var labQ=el('g',{class:'lab'},cq), labC=el('g',{class:'lab',opacity:0},cq);
+    var Q=[{k:'care-low',x:170,y:120,t:'Care visible · lower cost'},{k:'care-high',x:470,y:120,t:'Care visible · higher cost'},{k:'no-low',x:170,y:320,t:'Care not visible · lower cost'},{k:'no-high',x:470,y:320,t:'Care not visible · higher cost'}];
+    var groups=[[],[],[],[]];
+    members.forEach(function(m){groups[(m.care?0:2)+(m.high?1:0)].push(m)});
+    groups.forEach(function(l,i){
+      var t=el('text',{x:Q[i].x,y:Q[i].y-88,'text-anchor':'middle',class:'big'},labQ);t.textContent=Q[i].t;
+      var n=el('text',{x:Q[i].x,y:Q[i].y-72,'text-anchor':'middle'},labQ);n.textContent=l.length+' members';
+    });
+    el('line',{x1:320,y1:18,x2:320,y2:420,stroke:'#E2DDD2'},labQ);el('line',{x1:20,y1:215,x2:620,y2:215,stroke:'#E2DDD2'},labQ);
+    var circles=members.map(function(m){return el('circle',{r:m.rad,fill:fill(m),cx:0,cy:0,stroke:'#fff','stroke-width':.6},cq)});
+    function viewQ(){
+      groups.forEach(function(l,i){sunflower(l.slice(),Q[i].x,Q[i].y+14,7.4)});
+      members.forEach(function(m,i){circles[i].style.transform='translate('+m.x+'px,'+m.y+'px)'});
+      labQ.setAttribute('opacity',1);labC.setAttribute('opacity',0);
+    }
+    var colW=74, x0=60;
+    clinics.forEach(function(c,ci){
+      var l=members.filter(function(m){return m.clinic===ci});
+      var pct=Math.round(100*l.filter(function(m){return m.care}).length/l.length);
+      var t=el('text',{x:x0+ci*colW,y:400,'text-anchor':'middle',class:'big'},labC);t.textContent='Clinic '+c;
+      var p=el('text',{x:x0+ci*colW,y:416,'text-anchor':'middle'},labC);p.textContent=pct+'% care';
+    });
+    var yl=el('text',{x:14,y:210,transform:'rotate(-90 14 210)','text-anchor':'middle'},labC);yl.textContent='Members, care visible at the bottom';
+    function viewC(){
+      clinics.forEach(function(c,ci){
+        var l=members.filter(function(m){return m.clinic===ci});
+        l.sort(function(a,b){return (b.care-a.care)||(a.high-b.high)});
+        l.forEach(function(m,i){var col=i%4,row=Math.floor(i/4);m.x=x0+ci*colW-21+col*14;m.y=372-row*14});
+      });
+      members.forEach(function(m,i){circles[i].style.transform='translate('+m.x+'px,'+m.y+'px)'});
+      labQ.setAttribute('opacity',0);labC.setAttribute('opacity',1);
+    }
+    viewQ();
+    document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){
+      document.querySelectorAll('[data-view]').forEach(function(o){o.setAttribute('aria-pressed',o===b)});
+      b.dataset.view==='q'?viewQ():viewC();
+    })});
+  }
+
+  /* ---------- journey rows ---------- */
+  var jr=document.getElementById('jr');
+  if(jr){
+    var R=rng(11), N=110, X0=70, X1=620, W=46, top=92, rh=4.2;
+    function wx(w){return X0+(X1-X0)*w/W}
+    var steps=[{n:'Start by wk 12',w:12},{n:'Test profile',w:16},{n:'Scan by wk 24',w:24},{n:'4+ visits',w:36},{n:'Facility birth',w:40},{n:'2+ after birth',w:44}];
+    var js=[];
+    for(var i=0;i<N;i++){
+      var e=R()<.08?6+Math.floor(R()*6):Math.max(12,Math.min(39,Math.round(27+9*(R()+R()+R()-1.5)*1.2)));
+      var early=e<12, s=[];
+      s[0]=early?(R()<.85?'m':'b'):'b';
+      s[1]=R()<(early?.5:.18)?'m':'g';
+      s[2]=e<24&&R()<(early?.45:.2)?'m':'g';
+      var pA=e<12?.45:e<24?.2:e<32?.06:.02; s[3]=R()<pA?'m':(R()<.7?'b':'g');
+      s[4]=R()<.44?'m':'g';
+      var u=R(); s[5]=u<.16?'m':u<.34?'b':'g';
+      js.push({e:e,s:s,met:s.filter(function(x){return x==='m'}).length});
+    }
+    var C={m:BLUE,b:PINK,g:GREY};
+    // axis
+    for(var w=0;w<=44;w+=4){el('line',{x1:wx(w),x2:wx(w),y1:top-6,y2:top+N*rh+4,stroke:'#EEEAE1'},jr);var t=el('text',{x:wx(w),y:top+N*rh+18,'text-anchor':'middle'},jr);t.textContent=w}
+    var xl=el('text',{x:(X0+X1)/2,y:top+N*rh+36,'text-anchor':'middle'},jr);xl.textContent='Week of pregnancy';
+    var yl2=el('text',{x:24,y:top+N*rh/2,transform:'rotate(-90 24 '+(top+N*rh/2)+')','text-anchor':'middle'},jr);
+    // column heads with % met
+    steps.forEach(function(s,k){
+      var pct=Math.round(100*js.filter(function(j){return j.s[k]==='m'}).length/N);
+      var hy=k%2?28:12;
+      el('line',{x1:wx(s.w),x2:wx(s.w),y1:hy+3,y2:36,stroke:'#C9CED8'},jr);
+      var h=el('text',{x:wx(s.w),y:hy,'text-anchor':'middle',class:'h'},jr);h.textContent=s.n;
+      el('rect',{x:wx(s.w)-12,y:38,width:24,height:30,fill:'#F2EFE8',rx:3},jr);
+      el('rect',{x:wx(s.w)-12,y:68-30*pct/100,width:24,height:30*pct/100,fill:BLUE,rx:3},jr);
+      var p=el('text',{x:wx(s.w),y:81,'text-anchor':'middle'},jr);p.textContent=pct+'%';
+    });
+    var rows=js.map(function(j){
+      var g=el('g',{class:'row'},jr);
+      el('line',{x1:wx(j.e),x2:wx(44),y1:rh/2,y2:rh/2,stroke:'#B8C3D9','stroke-width':1},g);
+      el('circle',{cx:wx(j.e),cy:rh/2,r:1.6,fill:'#0A1F44'},g);
+      steps.forEach(function(s,k){el('rect',{x:wx(s.w)-8,y:.3,width:16,height:rh-.6,fill:C[j.s[k]]},g)});
+      return g;
+    });
+    function order(by){
+      var idx=js.map(function(j,i){return i});
+      idx.sort(by==='week'?function(a,b){return js[a].e-js[b].e}:function(a,b){return (js[b].met-js[a].met)||(js[a].e-js[b].e)});
+      idx.forEach(function(ji,pos){rows[ji].style.transform='translate(0px,'+(top+pos*rh)+'px)'});
+      yl2.textContent=by==='week'?'Journeys · earliest enrolment at the top':'Journeys · most steps met at the top';
+    }
+    order('week');
+    document.querySelectorAll('[data-sort]').forEach(function(b){b.addEventListener('click',function(){
+      document.querySelectorAll('[data-sort]').forEach(function(o){o.setAttribute('aria-pressed',o===b)});
+      order(b.dataset.sort);
+    })});
+  }
+
+  /* ---------- aQiba glucose bars + consent switches ---------- */
+  var tir=document.getElementById('tir');
+  if(tir){var g=rng(5);for(var d=0;d<14;d++){var lo=3+g()*7,hi=12+g()*26,inr=100-lo-hi;var c=document.createElement('div');c.style.height='100%';
+    c.innerHTML='<span style="height:'+lo+'%;background:#9DBBFF"></span><span style="height:'+inr+'%;background:#0FB5A2"></span><span style="height:'+hi+'%;background:#FF6A4D"></span>';tir.appendChild(c)}}
+  var sws=document.querySelectorAll('.sw'), vt=document.getElementById('vaultTxt');
+  function vault(){var on=[].filter.call(sws,function(s){return s.getAttribute('aria-checked')==='true'}).length;
+    vt.textContent=on===0?'Nobody may use your data. It stays in your vault.':on+' of 3 may use your data. Each use is logged.'}
+  sws.forEach(function(s){s.addEventListener('click',function(){s.setAttribute('aria-checked',s.getAttribute('aria-checked')!=='true');vault()})});
+
+  /* ---------- reveal ---------- */
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!still){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    rv.forEach(function(x){io.observe(x)});
+  } else rv.forEach(function(x){x.classList.add('in')});
+})();
+</script>
+</body>
+</html>
